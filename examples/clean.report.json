@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "placeholders": 2,
+    "records": 1,
+    "bad_records": 0
+  },
+  "details": {
+    "fields": [
+      "context",
+      "question"
+    ],
+    "missing_in_template": [],
+    "unexpected_in_template": [],
+    "record_errors": []
+  }
+}

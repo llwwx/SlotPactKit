@@ -1,0 +1,13 @@
+{
+  "template": "Question: {question}\nContext: {context}",
+  "required": [
+    "context",
+    "question"
+  ],
+  "records": [
+    {
+      "question": "What changed?",
+      "context": "Release notes"
+    }
+  ]
+}

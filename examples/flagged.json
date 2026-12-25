@@ -1,0 +1,12 @@
+{
+  "template": "Question: {question}",
+  "required": [
+    "context",
+    "question"
+  ],
+  "records": [
+    {
+      "context": "unused"
+    }
+  ]
+}
