@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SlotPactKit · Catch missing prompt variables before a model call." width="100%">
 
-**Catch missing prompt variables before a model call.**
+**Check how many UTF-8 bytes a prompt will occupy before rendering it.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The same template inserts `topic` twice inside literal punctuation. The ASCII example occupies 9 bytes. With `数据`, it occupies 15, exceeding a 12-byte field by 3.
+
+```bash
+python slotpactkit.py examples/bytes.json --json
+```
+
+[Input](examples/bytes.json) → [Full report](examples/bytes.report.json) · `REVIEW` · exit `1`.
+
+Input
+
+```json
+{"template":"{{{topic}}} {topic}","required":["topic"],"records":[{"topic":"abc"},{"topic":"数据"}],"max_rendered_bytes":12}
+```
+
+Reported `summary`
+
+```json
+{"placeholders":1,"records":2,"bad_records":1,"over_budget_records":1}
+```
+
+## Measuring an expanded field
+
+Set integer `max_rendered_bytes` between 0 and 10⁹. The checker counts the UTF-8 bytes of literal text after unescaping doubled braces, then multiplies each value length by its number of occurrences. It does not construct the expanded string or echo values. Equality passes.
+
+`details.rendered_bytes` follows record order. A missing value leaves a null size. A complete over-budget record gets `over_by_bytes` in `record_errors`. Omit the limit for structural checks only. This measures plain text bytes before transport encoding. Model token counts and JSON quoting overhead are separate.
 
 ## Why SlotPactKit?
 

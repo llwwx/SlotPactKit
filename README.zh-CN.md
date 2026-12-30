@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SlotPactKit · 模板变量契约验证，检出缺失/额外变量及不受支持的表达式" width="100%">
 
-**模板变量契约验证，检出缺失/额外变量及不受支持的表达式**
+**在渲染前计算提示词的 UTF-8 字节数。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+模板在字面符号之间两次插入 `topic`。使用 ASCII 示例时共 9 字节，改为“数据”后变为 15 字节，超过 12 字节的字段上限 3 字节。
+
+```bash
+python slotpactkit.py examples/bytes.json --json
+```
+
+[输入](examples/bytes.json) → [完整报告](examples/bytes.report.json)，`REVIEW`，退出码 `1`。
+
+输入
+
+```json
+{"template":"{{{topic}}} {topic}","required":["topic"],"records":[{"topic":"abc"},{"topic":"数据"}],"max_rendered_bytes":12}
+```
+
+报告中的 `summary`
+
+```json
+{"placeholders":1,"records":2,"bad_records":1,"over_budget_records":1}
+```
+
+## 怎样计算展开后的大小
+
+将 `max_rendered_bytes` 设为 0 到 10⁹ 的整数。工具先将成对花括号还原为字面符号并计算固定文本的 UTF-8 字节数，再按变量出现次数累加其值的字节数。整个过程不拼接全文，也不回显变量值。恰好等于上限时通过。
+
+`details.rendered_bytes` 按记录顺序排列。缺少变量时长度为 `null`。超限记录的 `record_errors` 会给出 `over_by_bytes`。省略上限时只检查结构。计算对象是传输编码前的纯文本，模型词元及 JSON 转义开销需另计。
 
 ## 为什么用 SlotPactKit
 

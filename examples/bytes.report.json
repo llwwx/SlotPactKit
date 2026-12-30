@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "placeholders": 1,
+    "records": 2,
+    "bad_records": 1,
+    "over_budget_records": 1
+  },
+  "details": {
+    "fields": [
+      "topic"
+    ],
+    "missing_in_template": [],
+    "unexpected_in_template": [],
+    "record_errors": [
+      {
+        "record": 1,
+        "missing": [],
+        "unused": [],
+        "over_by_bytes": 3
+      }
+    ],
+    "rendered_bytes": [
+      9,
+      15
+    ]
+  }
+}

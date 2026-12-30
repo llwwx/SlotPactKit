@@ -1,0 +1,15 @@
+{
+  "template": "{{{topic}}} {topic}",
+  "required": [
+    "topic"
+  ],
+  "records": [
+    {
+      "topic": "abc"
+    },
+    {
+      "topic": "数据"
+    }
+  ],
+  "max_rendered_bytes": 12
+}
