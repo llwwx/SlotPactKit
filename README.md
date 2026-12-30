@@ -110,7 +110,7 @@ slotpactkit examples/clean.json --json > report.json
 
 ## Input and output
 
-An object with template (Python-style {name} placeholders), required (expected names), and records (objects of string values). Literal braces use double braces.
+Use Python-style `{name}` placeholders in `template`. Names may contain ASCII letters, digits and underscores and cannot start with a digit. Write `{{` and `}}` for literal braces. List expected names in `required` and supply `records` as an array of objects with string values.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

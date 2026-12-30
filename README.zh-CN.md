@@ -68,7 +68,7 @@ slotpactkit examples/flagged.json
 
 ## 工作原理
 
-template 用单层名称占位符，字面花括号需成对转义。required 给出期望名称，records 提供字符串值。检查缺失、额外变量和不支持的表达式。
+用受限的命名占位符语法检查整批记录，定位缺失、多余的变量或不支持的写法。整个过程不执行模板引擎。
 
 ## 集成示例
 
@@ -110,7 +110,7 @@ slotpactkit examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`template` 使用 Python 风格的 `{name}` 占位符。名称只能包含 ASCII 字母、数字和下划线，且不能以数字开头。要保留字面花括号，请写成 `{{` 和 `}}`。`required` 列出期望变量名，`records` 是一组以字符串为值的对象。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -147,7 +147,7 @@ slotpactkit [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-工具不执行模板语言。
+只检查结构，不解释内容含义。工具不执行 Jinja 或表达式，也不支持属性路径、转换标记或格式说明符。
 
 ## 开发验证
 
