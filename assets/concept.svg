@@ -1,39 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>SlotPactKit · A rename breaks a placeholder.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A rename breaks a placeholder.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">bad_records</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">placeholders</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">records</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">bad_records</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">placeholders</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="198.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">records</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Does the rendered text fit?</title>
+<desc id="desc">The same template takes 9 bytes with abc and 15 with 数据. The second record exceeds a 12-byte limit by 3.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#ffeecf" stroke="none" stroke-width="1" />
+<text x="46.0" y="54.0" fill="#321d2b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >Repeated fields count twice</text>
+<text x="1158.0" y="51.0" fill="#634f52" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >bytes.json</text>
+<text x="46.0" y="91.0" fill="#634f52" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="490" text-anchor="start" letter-spacing="0" xml:space="preserve" >Each block is one byte. Pale blocks are the literal braces and space.</text>
+<text x="44.0" y="198.0" fill="#321d2b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >{abc} abc</text>
+<rect x="302.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="349.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="396.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="443.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="490.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="537.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="584.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="631.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="678.00" y="161.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<text x="1043.0" y="198.0" fill="#321d2b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="660" text-anchor="start" letter-spacing="0" xml:space="preserve" >9 B</text>
+<text x="44.0" y="303.0" fill="#321d2b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >{数据} 数据</text>
+<rect x="302.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="349.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="396.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="443.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="490.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="537.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="584.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="631.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="678.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#ccbaa6" stroke="none" stroke-width="1" />
+<rect x="725.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="772.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="819.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#305795" stroke="none" stroke-width="1" />
+<rect x="866.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#b33a32" stroke="none" stroke-width="1" />
+<rect x="913.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#b33a32" stroke="none" stroke-width="1" />
+<rect x="960.00" y="266.00" width="43.00" height="57.00" rx="4" fill="#b33a32" stroke="none" stroke-width="1" />
+<text x="1043.0" y="303.0" fill="#b33a32" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="25.00" font-weight="660" text-anchor="start" letter-spacing="0" xml:space="preserve" >15 B</text>
+<path d="M864.00 141.00 L864.00 341.00" fill="none" stroke="#b33a32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="874.0" y="143.0" fill="#b33a32" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >12 B limit</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#321d2b" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#ffeecf" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >The second record is 3 bytes over budget</text>
+<text x="1154.0" y="413.0" fill="#ffeecf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >rendered_bytes  [9, 15]</text>
 </svg>

@@ -1,26 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="SlotPactKit · 模板变量契约验证，检出缺失/额外变量及不受支持的表达式" width="100%">
-
-**在渲染前计算提示词的 UTF-8 字节数。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/SlotPactKit/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="SlotPactKit · 替换占位符后还装得下吗？" width="100%">
+
+**检查模板字段与各条记录是否匹配，计入重复占位符和字面花括号，核对最终文本的 UTF-8 字节数。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 模板在字面符号之间两次插入 `topic`。使用 ASCII 示例时共 9 字节，改为“数据”后变为 15 字节，超过 12 字节的字段上限 3 字节。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python slotpactkit.py examples/bytes.json --json
 ```
 
 [输入](examples/bytes.json) → [完整报告](examples/bytes.report.json)，`REVIEW`，退出码 `1`。
+
+<img src="assets/concept.zh-CN.svg" alt="同一个模板填入 abc 占 9 字节，填入“数据”则占 15 字节。第二条记录超出 12 字节上限 3 字节。" width="100%">
+
+> 渲染后要计入每次出现的值。两条记录还各有两个字面花括号和一个空格，共占 3 字节。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 输入
 
@@ -34,6 +41,8 @@ python slotpactkit.py examples/bytes.json --json
 {"placeholders":1,"records":2,"bad_records":1,"over_budget_records":1}
 ```
 
+</details>
+
 ## 怎样计算展开后的大小
 
 将 `max_rendered_bytes` 设为 0 到 10⁹ 的整数。工具先将成对花括号还原为字面符号并计算固定文本的 UTF-8 字节数，再按变量出现次数累加其值的字节数。整个过程不拼接全文，也不回显变量值。恰好等于上限时通过。
@@ -46,7 +55,9 @@ python slotpactkit.py examples/bytes.json --json
 - 某一行缺值。
 - 花括号被误作表达式。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · bad_records" width="100%">
+## 工作原理
+
+用受限的命名占位符语法检查整批记录，定位缺失、多余的变量或不支持的写法。整个过程不执行模板引擎。
 
 ## 快速开始
 
@@ -64,11 +75,7 @@ slotpactkit examples/clean.json --json
 slotpactkit examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="SlotPactKit 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-用受限的命名占位符语法检查整批记录，定位缺失、多余的变量或不支持的写法。整个过程不执行模板引擎。
+<img src="assets/demo.zh-CN.svg" alt="SlotPactKit 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -150,6 +157,8 @@ slotpactkit [-h] [--version] [--json] input
 只检查结构，不解释内容含义。工具不执行 Jinja 或表达式，也不支持属性路径、转换标记或格式说明符。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

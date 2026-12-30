@@ -1,26 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SlotPactKit · Catch missing prompt variables before a model call." width="100%">
-
-**Check how many UTF-8 bytes a prompt will occupy before rendering it.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SlotPactKit/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="SlotPactKit · Does the rendered text fit?" width="100%">
+
+**Validate template fields against each record and check the actual UTF-8 byte count after repeated slots and literal braces are rendered.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 The same template inserts `topic` twice inside literal punctuation. The ASCII example occupies 9 bytes. With `数据`, it occupies 15, exceeding a 12-byte field by 3.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python slotpactkit.py examples/bytes.json --json
 ```
 
 [Input](examples/bytes.json) → [Full report](examples/bytes.report.json) · `REVIEW` · exit `1`.
+
+<img src="assets/concept.svg" alt="The same template takes 9 bytes with abc and 15 with 数据. The second record exceeds a 12-byte limit by 3." width="100%">
+
+> Count every occurrence after rendering. The two literal braces and one space add another three bytes to both records.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -34,6 +41,8 @@ Reported `summary`
 {"placeholders":1,"records":2,"bad_records":1,"over_budget_records":1}
 ```
 
+</details>
+
 ## Measuring an expanded field
 
 Set integer `max_rendered_bytes` between 0 and 10⁹. The checker counts the UTF-8 bytes of literal text after unescaping doubled braces, then multiplies each value length by its number of occurrences. It does not construct the expanded string or echo values. Equality passes.
@@ -46,7 +55,9 @@ Set integer `max_rendered_bytes` between 0 and 10⁹. The checker counts the UTF
 - A row omits a value.
 - Braces are mistaken for expressions.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · bad_records" width="100%">
+## How it works
+
+String formatting often fails after a request has already entered an evaluation run. SlotPactKit validates a deliberately restricted placeholder grammar and a batch of records without executing a template engine.
 
 ## Quick start
 
@@ -64,11 +75,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 slotpactkit examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SlotPactKit terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-String formatting often fails after a request has already entered an evaluation run. SlotPactKit validates a deliberately restricted placeholder grammar and a batch of records without executing a template engine.
+<img src="assets/demo.svg" alt="SlotPactKit terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -150,6 +157,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 No Jinja execution, expressions, attribute paths, conversions or format specs. It checks structure, not meaning.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
